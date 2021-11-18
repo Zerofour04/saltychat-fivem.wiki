@@ -1,3 +1,20 @@
+# Config
+Variable | Type | Description
+------------- | ------------- | -------------
+VoiceRanges | `float[]` | Array of possible voice ranges
+EnableVoiceRangeNotification | `bool` | Enables/disables a notification when chaning the voice range
+VoiceRangeNotification | `string` | Text of the notification when changing the voice range, `{voicerange}` will be replaced by the voice range
+RadioType | `int` | Radio type which will be used for radio communication - [see possible values](https://github.com/v10networkscom/saltychat-docs/blob/master/enums.md#radio-type)
+EnableRadioHardcoreMode | `bool` | Limits some radio functions like using the radio while swimming/diving and allows only one sender at a time
+UltraShortRangeDistance | `float` | Maximum range of USR radio mode
+ShortRangeDistance | `float` | Maximum range of SR radio mode
+LongRangeDistace | `float` | Maximum range of LR radio mode
+MegaphoneRange | `float` | Range of the megaphone (only available while driving a police car)
+VariablePhoneDistortion | `bool` | Enables/disables variable phone distortion based on position of players
+NamePattern | `string` | Naming schema of TeamSpeak clients, `{serverid}` will be replaced by the FiveM server ID of the client and `{guid}` will be replaced by a generated GUID
+RequestTalkStates | `bool` | Enables/disables [TalkState's](https://github.com/v10networkscom/saltychat-docs/blob/master/commands.md#11--talkstate)
+RequestRadioTrafficStates | `bool` | Enables/disables [RadioTrafficState's](https://github.com/v10networkscom/saltychat-docs/blob/master/commands.md#33--radiotrafficstate)
+
 # Events
 ## Client
 ### SaltyChat_PluginStateChanged
