@@ -1,0 +1,167 @@
+# Events
+## Client
+### SaltyChat_PluginStateChanged
+Parameter | Type | Description
+------------ | ------------- | -------------
+pluginState | `int` | Current state of the plugin (e.g. client is in a swiss channel), see [GameInstanceState](https://github.com/v10networkscom/saltychat-docs/blob/master/enums.md#game-instance-state) for possible values
+
+### SaltyChat_TalkStateChanged
+Parameter | Type | Description
+------------ | ------------- | -------------
+isTalking | `bool` | `true` when player starts talking, `false` when the player stops talking
+
+### SaltyChat_VoiceRangeChanged
+Parameter | Type | Description
+------------ | ------------- | -------------
+voiceRange | `float` | current voice range
+index | `int` | index of the current voice range (starts at `0`)
+availableVoiceRanges | `int` | count of available voice ranges
+
+### SaltyChat_MicStateChanged
+Parameter | Type | Description
+------------ | ------------- | -------------
+isMicrophoneMuted | `bool` | `true` when player mutes mic, `false` when the player unmutes mic
+
+### SaltyChat_MicEnabledChanged
+Parameter | Type | Description
+------------ | ------------- | -------------
+isMicrophoneEnabled | `bool` | `false` when player disabled mic, `true` when the player enabled mic
+
+### SaltyChat_SoundStateChanged
+Parameter | Type | Description
+------------ | ------------- | -------------
+isSoundMuted | `bool` | `true` when player mutes sound, `false` when the player unmutes sound
+
+### SaltyChat_SoundEnabledChanged
+Parameter | Type | Description
+------------ | ------------- | -------------
+isSoundEnabled | `bool` | `false` when player disabled sound, `true` when the player enabled sound
+
+### SaltyChat_RadioTrafficStateChanged
+Parameter | Type | Description
+------------ | ------------- | -------------
+name | `string` | TeamSpeak name of the player
+isSending | `bool` | `true` when radio traffic is received, `false` when radio traffic breaks or ends
+isPrimaryChannel | `bool` | `true` radio traffic is received on primary channel, `false` when radio traffic is received on secondary channel
+activeRelay | `string` | TeamSpeak name of the active relay (only if someone near you has the speaker enabled)
+
+# Exports
+## Client
+### GetVoiceRange
+Returns the current voice range as float.
+
+### GetRadioChannel
+Get the current radio channel.
+
+Parameter | Type | Description
+------------ | ------------- | -------------
+primary | `bool` | Whether to get the primary or secondary channel
+
+### GetRadioVolume
+Returns the current radio volume as float (0.0f - 1.6f).
+
+### GetRadioSpeaker
+Returns the current state of the radio speaker as bool (`true` speaker on, `false` speaker off).
+
+### SetRadioChannel
+Set the current radio channel.
+
+Parameter | Type | Description
+------------ | ------------- | -------------
+radioChannelName | `string` | Name of the radio channel
+primary | `bool` | Whether to set the primary or secondary channel
+
+### SetRadioVolume
+Adjust the radio's volume
+
+Parameter | Type | Description
+------------ | ------------- | -------------
+volumeLevel | `float` | Overrides the volume in percent (0f - 1.6f / 0 - 160%)
+
+### SetRadioSpeaker
+Turn the radio speaker on (`true`) or off (`false`).
+
+Parameter | Type | Description
+------------ | ------------- | -------------
+isRadioSpeakEnabled | `bool` | `true` to enable speaker, `false` to disable speaker
+
+## Server
+### SetPlayerAlive
+Sets player `IsAlive` flag.
+
+Parameter | Type | Description
+------------ | ------------- | -------------
+netId | `int` | Server ID of the player
+isAlive | `bool` | `true` if player is alive, otherwise `false`
+
+### AddPlayerToCall
+Adds a player to a call, creates call if it doesn't exist.
+
+Parameter | Type | Description
+------------ | ------------- | -------------
+callIdentifier | `string` | Identifier of the call
+playerHandle | `int` | Server ID of the player
+
+### AddPlayersToCall
+Adds an array of players to a call, creates call if it doesn't exist.
+
+Parameter | Type | Description
+------------ | ------------- | -------------
+callIdentifier | `string` | Identifier of the call
+playerHandles | `int[]` | Server IDs of the players
+
+### RemovePlayerFromCall
+Removes a player from a call.
+
+Parameter | Type | Description
+------------ | ------------- | -------------
+callIdentifier | `string` | Identifier of the call
+playerHandle | `int` | Server ID of the player
+
+### RemovePlayersFromCall
+Removes an array of players from a call.
+
+Parameter | Type | Description
+------------ | ------------- | -------------
+callIdentifier | `string` | Identifier of the call
+playerHandles | `int[]` | Server IDs of the players
+
+### SetPhoneSpeaker
+Turns phone speaker of an player on/off.
+
+Parameter | Type | Description
+------------ | ------------- | -------------
+playerHandle | `int` | Server ID of the player
+toggle | `bool` | `true` to turn on speaker, `false` to turn it off
+
+### SetPlayerRadioSpeaker
+Turns radio speaker of an player on/off.
+
+Parameter | Type | Description
+------------ | ------------- | -------------
+netId | `int` | Server ID of the player
+toggle | `bool` | `true` to turn on speaker, `false` to turn it off
+
+### SetPlayerRadioChannel
+Sets a player's radio channel.
+
+Parameter | Type | Description
+------------ | ------------- | -------------
+netId | `int` | Server ID of the player
+radioChannelName | `string` | Name of the radio channel
+isPrimary | `bool` | `true` to set the channel as primary, `false` to set it as secondary
+
+### RemovePlayerRadioChannel
+Removes a player from the radio channel.
+
+Parameter | Type | Description
+------------ | ------------- | -------------
+netId | `int` | Server ID of the player
+radioChannelName | `string` | Name of the radio channel
+
+### SetRadioTowers
+Sets the radio towers.
+
+Parameter | Type | Description
+------------ | ------------- | -------------
+towers | `float[][]` | Array with radio tower positions and ranges (X, Y, Z, range)
